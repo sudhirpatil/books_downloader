@@ -80,3 +80,15 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e .
 bookdownloader-setup
 ```
+### Build and Upload to PyPI
+
+```bash
+source .venv/bin/activate
+pip install build twine
+python -m build
+twine check dist/*
+twine upload dist/*
+# Username: __token__
+# Password: <your PyPI API token>
+
+```
