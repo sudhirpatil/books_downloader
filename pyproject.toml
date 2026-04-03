@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bookdownloader"
+version = "1.0.0"
+description = "Search and download books from Anna's Archive with PDF copyright removal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "tqdm>=4.66.0",
+    "playwright>=1.40.0",
+    "pymupdf>=1.23.0",
+    "playwright-stealth>=1.0.0",
+]
+
+[project.scripts]
+bookdownloader       = "bookdownloader.book_downloader:main"
+pdf-cleaner          = "bookdownloader.pdf_cleaner:main"
+bookdownloader-all   = "bookdownloader.combined:main"
+bookdownloader-setup = "bookdownloader._setup:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bookdownloader"]
